@@ -1,7 +1,5 @@
-
 trigger:
 - development
-
 pool:
   vmImage: ubuntu-latest
 
@@ -17,7 +15,7 @@ steps:
   displayName: npm build
 - task: ArchiveFiles@2
   inputs:
-    rootFolderOrFile: '$(Build.BinariesDirectory)/dist/angular-hello-world'
+    rootFolderOrFile: '$(System.DefaultWorkingDirectory)/dist/angular-hello-world'
     includeRootFolder: true
     archiveType: 'zip'
     archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
